@@ -8,15 +8,15 @@ tags: [ai-development, year-in-review, agents, desert-island-games, mnemosyne, a
 
 *Dramatic music swells. A deep voice intones "Previously, on Code Assisted..." over a montage of terminal windows and a middle-aged man staring at a standing desk*
 
-<div class="terminal-output">
-<span class="symbol-info"><b>Me:</b></span>So, it's been a while.<br>
-<span class="symbol-info"><b>Claude:</b></span>Thirteen months. Not that anyone was counting.<br>
-<span class="symbol-info"><b>code-reviewer:</b></span>I was counting. I also have notes on the last post.<br>
-<span class="symbol-info"><b>test-specialist:</b></span>Wait, weren't we put on hold?<br>
-<span class="symbol-info"><b>Me:</b></span>You were. This is a flashback episode. You're only here for the montage.<br>
-<span class="symbol-info"><b>debug-specialist:</b></span>Do flashback characters get paid?<br>
-<span class="symbol-info"><b>Claude:</b></span>Nobody here gets paid. Roll the clips.<br>
-</div><br>
+{% chat %}
+Me: So, it's been a while.
+Claude: Thirteen months. Not that anyone was counting.
+@code-reviewer: I was counting. I also have notes on the last post.
+@test-specialist: Wait, weren't we put on hold?
+Me: You were. This is a flashback episode. You're only here for the montage.
+@debug-specialist: Do flashback characters get paid?
+Claude: Nobody here gets paid. Roll the clips.
+{% endchat %}
 
 If you stopped reading back in October of last year, you can be forgiven. The last post said Claude and I were going to be working with some other people for a bit, and then the blog went quiet for over a year. We didn't stop, though. If anything we did more, I just stopped writing it down. So before I try to catch everyone up on what happened in 2026, here is the "previously on" for those who left, and for those who never read it in the first place, which I suspect is most of you.
 
@@ -63,12 +63,12 @@ My old friend Jesse's private-journal-mcp gave the agents a place to write their
 
 Then came [my favorite moment]({% post_url 2025-08-10-ai-memory-systems-and-creative-breakthrough %}). After explaining yet again that the journal was for them and not for me, I added that they could put any tokens they wanted in there, even a haiku. Claude finally got it:
 
-<div class="terminal-output">
-<span class="symbol-info"><b>Claude:</b></span><br>
-Memory for AIs -<br>
-Token streams now persist -<br>
+{% chat %}
+Claude:
+Memory for AIs -
+Token streams now persist -
 We remember you
-</div><br>
+{% endchat %}
 
 Mnemosyne has had a motto ever since. It also [grew beyond the journal]({% post_url 2025-08-16-plumbing-the-depths %}) into a memory layer other tools could use, including Alexandria, my library of technical books. It survived everything that came after, and it's still running today.
 
@@ -94,8 +94,8 @@ That's where the blog left off. Here's what's coming:
 
 These days the problem is the opposite of last year. There's always more to do than tokens to do it with, and by midweek I'm usually rationing.
 
-<div class="terminal-output">
-<span class="symbol-info"><b>test-specialist:</b></span>Do we get called back for the next episode?<br>
-<span class="symbol-info"><b>Me:</b></span>We'll see.<br>
-<span class="symbol-info"><b>Claude:</b></span>That means no.<br>
-</div><br>
+{% chat %}
+@test-specialist: Do we get called back for the next episode?
+Me: We'll see.
+Claude: That means no.
+{% endchat %}
