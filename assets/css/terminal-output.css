@@ -39,6 +39,31 @@
   color: #339af0 !important;
 }
 
+/* Chat tag speaker colors (_plugins/chat-tag.rb). The box is dark in both
+   site modes, so each color is checked against #1e1e1e (contrast 5.5 to 7.8). */
+.terminal-output .speaker-me {
+  color: #339af0 !important; /* the old symbol-info blue */
+}
+
+.terminal-output .speaker-claude {
+  color: #ff922b !important;
+}
+
+.terminal-output .speaker-subagent {
+  color: #b197fc !important;
+}
+
+.terminal-output .speaker-model {
+  color: #20c997 !important;
+}
+
+.terminal-output.chat code {
+  background-color: #2d2d2d !important;
+  color: inherit !important;
+  padding: 0 0.25em !important;
+  border-radius: 3px !important;
+}
+
 /* Dark mode support enhancements */
 [data-mode="dark"] .terminal-output {
   background-color: #0d1117;

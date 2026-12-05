@@ -1,6 +1,8 @@
 # Jekyll Blog Terminal Styling Guide
 
 ## Overview
+For new posts, use the `{% chat %}` tag instead; see `docs/chat-tag.md`. This guide describes the hand-written markup in older posts.
+
 This guide defines the standard formatting for Claude Code terminal interactions in Jekyll blog posts. Use these patterns to maintain consistent, authentic terminal styling across all posts.
 
 ## Formatting Patterns
