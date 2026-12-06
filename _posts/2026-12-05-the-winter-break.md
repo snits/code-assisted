@@ -42,9 +42,11 @@ Some side projects got attention as well. Diceman showed up as a Python project,
 
 ## Why Stop?
 
-By December I was on the $200 plan, and that turned out to change how I felt about every hour I wasn't using it. If I sat down with a book in the evening, some part of my brain was doing math on the tokens I was leaving on the table. A subscription that big starts to feel like a gym membership you have to justify.
+I'd been on the $200 a month Max 20 plan since July or the beginning of August. Getting there went something like this: day one on $20, day two on $100, and $200 before the first week was out. The goal every week was to get as close to 100% of that token budget as I could, and to make good use of the tokens. That worked fine, right up until I wanted to do something else.
 
-I wanted to read about software architecture. After a year of watching agents build things like strangler figs I didn't fully understand, my design and architecture knowledge was the gap I most wanted to shore up. I couldn't do that while feeling guilty about an idle subscription. So in January I spun the plan down to $20 and gave myself permission to not get my money's worth.
+By the end of the year I knew there were things I needed to spend some time learning more about, things we don't focus on that much while working in the kernel. Software architecture was at the top of that list. But an idle prompt, with a Max 20 budget sitting there potentially not doing anything, would always pull me back to work on one more thing. I'd sit down to read and end up starting a session instead.
+
+So in January I spun the plan back down to $20, where it had all started that summer. With no big budget sitting idle, there was no "one more thing" pulling me back to the terminal, and the books finally got a turn.
 
 ## What I Actually Did
 
