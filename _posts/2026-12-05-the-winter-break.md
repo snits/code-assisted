@@ -48,11 +48,15 @@ By the end of the year I knew there were things I needed to spend some time lear
 
 So in January I spun the plan back down to $20, where it had all started that summer. With no big budget sitting idle, there was no "one more thing" pulling me back to the terminal, and the books finally got a turn.
 
+It's also something Manuel Odendahl talked about in [a talk he gave a few years ago](https://www.youtube.com/watch?v=Z7t9RJGomK8&t=2037s), "Go Go Golems: Computers Should Compute." He makes a point of dedicating time to practice and thinking. Every Saturday he goes to a coffee shop, and, as he put it, "I'm not looking for results, it's just time that I reserve to do this stuff." He calls it creative practice. Earlier in the same talk he warns that grinding through boilerplate under pressure keeps you from thinking about the software you're writing. A Max 20 budget that wants to be used every week can do that too. My two months off were a long Saturday at the coffee shop.
+
 ## What I Actually Did
 
 I read, though not as much as I'd planned. When I picked things back up in March, I admitted to Claude that I hadn't gotten as far through the stack as I'd hoped.
 
 As best I can remember, what I did finish was *Learning Systems Thinking* by Diana Montalion, *Fundamentals of Software Architecture* by Mark Richards and Neal Ford, and *A Philosophy of Software Design* by John Ousterhout.
+
+Manuel has advice for that part as well. In the same talk he says "reading is great, not reading books is even greater": keep a shelf of books ready for when you need them, and read the tables of contents. I did some of both.
 
 The repos tell the same story. Orbweaver got exactly one commit in January and February, a fix to how river sources check rainfall, on February 22. The journal has a couple of entries from evenings spent on the day-job tooling, mostly slow queries. One of them is a good example of something I keep relearning. The tests passed, Claude reported success, and the tool was still slow when I ran it against real data. With the actual fix in, a query that had been timing out at 300 seconds came back in about 2.
 
