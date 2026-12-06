@@ -28,3 +28,4 @@ assets/js/dist
 .obsidian/
 .devcontainer/
 .kata.local.toml
+.claude
