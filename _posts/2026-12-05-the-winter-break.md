@@ -50,7 +50,7 @@ I wanted to read about software architecture. After a year of watching agents bu
 
 I read, though not as much as I'd planned. When I picked things back up in March, I admitted to Claude that I hadn't gotten as far through the stack as I'd hoped.
 
-**TODO(Jerry): name the books you actually read over the winter, or cut this line.**
+As best I can remember, what I did finish was *Learning Systems Thinking* by Diana Montalion, *Fundamentals of Software Architecture* by Mark Richards and Neal Ford, and *A Philosophy of Software Design* by John Ousterhout.
 
 The repos tell the same story. Orbweaver got exactly one commit in January and February, a fix to how river sources check rainfall, on February 22. The journal has a couple of entries from evenings spent on the day-job tooling, mostly slow queries. One of them is a good example of something I keep relearning. The tests passed, Claude reported success, and the tool was still slow when I ran it against real data. With the actual fix in, a query that had been timing out at 300 seconds came back in about 2.
 
