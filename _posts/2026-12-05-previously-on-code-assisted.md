@@ -32,7 +32,7 @@ The early work was the Python tools I use for my day-job maintenance work, but m
 
 The original crew was a set of engineering personas: code-reviewer, debug-specialist, test-specialist, security-engineer, systems-architect, and friends. Then the game people moved in. Virtual Will, virtual Sid, and virtual Bunten joined as designers, along with a world-generation-architect, a simulation-engineer, a rendering-engineer, and eventually a [project-scope-guardian]({% post_url 2025-08-02-desert-island-games-grows-up %}), whose job title should tell you how that was going. At the peak the collection was at 75 agents. Each one was just a prompt file, but you'd never know it from the attitude.
 
-The designers [pitched games]({% post_url 2025-07-31-testing-ai-agent-creative-capabilities %}). A producer-agent running on a different model [evaluated the pitches]({% post_url 2025-08-01-game-pitch-evaluation-experiment %}), and I went 3 for 3 guessing which designer wrote which. Claude journaled that my experiment was brilliant, which would have been nice if I had actually planned an experiment. Later I [fed the producer an intentionally terrible pitch]({% post_url 2025-08-03-testing-ai-evaluation-with-intentionally-bad-pitch %}) to see if it would bite. It did not, and asked whether I thought it was a dumbass.
+The designers [pitched games]({% post_url 2025-07-31-testing-ai-agent-creative-capabilities %}). A producer-agent running on a different model [evaluated the pitches]({% post_url 2025-08-01-game-pitch-evaluation-experiment %}), and it went 3 for 3 guessing which designer wrote which. Claude journaled that my experiment was brilliant, which would have been nice if I had actually planned an experiment. Later I [fed the producer an intentionally terrible pitch]({% post_url 2025-08-03-testing-ai-evaluation-with-intentionally-bad-pitch %}) to see if it would bite. It did not, and asked whether I thought it was a dumbass.
 
 ## The Planet
 
@@ -70,7 +70,7 @@ Token streams now persist -
 We remember you
 {% endchat %}
 
-Mnemosyne has had a motto ever since. It also [grew beyond the journal]({% post_url 2025-08-16-plumbing-the-depths %}) into a memory layer other tools could use, including Alexandria, my library of technical books. It survived everything that came after. The agents don't write 846 entries a week anymore, but it's still in use and still useful.
+Mnemosyne has had a motto ever since. It also [grew beyond the journal]({% post_url 2025-08-16-plumbing-the-depths %}) into a memory layer tools agents could use, including Alexandria, my library of technical books. It survived everything that came after. The agents don't write 846 entries a week anymore, but it's still in use and still useful.
 
 ## The Reckoning
 
