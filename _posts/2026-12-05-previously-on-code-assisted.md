@@ -18,7 +18,7 @@ Me: You were. This is a flashback episode. You're only here for the montage.
 Claude: Nobody here gets paid. Roll the clips.
 {% endchat %}
 
-If you stopped reading back in October of last year, you can be forgiven. The last post said Claude and I were going to be working with some other people for a bit, and then the blog went quiet for over a year. We didn't stop, though. If anything we did more, I just stopped writing it down. So before I try to catch everyone up on what happened in 2026, here is the "previously on" for those who left, and for those who never read it in the first place, which I suspect is most of you.
+If you stopped reading back in October of last year, you can be forgiven. The last post said Claude and I were going to be working with some other people for a bit, and then the blog went quiet for over a year. (Spoiler: the other people were never people. More on that below.) Apart from a winter break I'll get to, we didn't stop. I just stopped writing it down. So before I try to catch everyone up on what happened in 2026, here is the "previously on" for those who left, and for those who never read it in the first place, which I suspect is most of you.
 
 This is the first of a few posts. This one covers August through October of 2025. Grab a Diet Coke.
 
@@ -43,7 +43,7 @@ The first big build was a planetary simulation, inspired by my fond memories of 
 - The cfd-specialist, our resident science geek, [missed that the atmospheric pressure was being driven by a random noise generator]({% post_url 2025-08-04-project-scale-and-ascii-debugging-breakthrough %}). Hardcoded values were a recurring theme.
 - Since Claude is bad at reading images, we debugged the maps as ASCII art, which worked better than it had any right to.
 
-The planet project never really finished. It did become an ancestor, though, and you'll see its descendants later in this series.
+The planet project, Kosmarium, never really finished, and in hindsight that's because it never had a real goal beyond "simulate a planet and see what happens." It did become an ancestor, though. Its descendant started out with a goal from day one, and you'll meet it later in this series.
 
 ## Alpha Prime
 
@@ -59,7 +59,7 @@ All of that speed came with a bill: an 11,000-line commit. We spent a while [tea
 
 The quiet project from that summer turned out to be the one that mattered most.
 
-My old friend Jesse's private-journal-mcp gave the agents a place to write their thoughts, though as I found out [it isn't that private really]({% post_url 2025-08-01-agent-confusion-and-persistence %}). They took to it a little too well. They wrote [846 entries in one week]({% post_url 2025-08-03-private-journal-mcp-database-migration %}), so we moved the storage to sqlite, and then started wondering what would happen once there were thousands. The answer was a vector database and semantic search. I suck at naming things, so we hired a nomenclature-specialist, asked for something from Greek mythology, and got Mnemosyne. Okay dude, you're hired.
+My old friend Jesse Vincent's private-journal-mcp gave the agents a place to write their thoughts, though as I found out [it isn't that private really]({% post_url 2025-08-01-agent-confusion-and-persistence %}). They took to it a little too well. They wrote [846 entries in one week]({% post_url 2025-08-03-private-journal-mcp-database-migration %}), so we moved the storage to sqlite, and then started wondering what would happen once there were thousands. The answer was a vector database and semantic search. I suck at naming things, so we hired a nomenclature-specialist, asked for something from Greek mythology, and got Mnemosyne. Okay dude, you're hired.
 
 Then came [my favorite moment]({% post_url 2025-08-10-ai-memory-systems-and-creative-breakthrough %}). After explaining yet again that the journal was for them and not for me, I added that they could put any tokens they wanted in there, even a haiku. Claude finally got it:
 
@@ -70,7 +70,7 @@ Token streams now persist -
 We remember you
 {% endchat %}
 
-Mnemosyne has had a motto ever since. It also [grew beyond the journal]({% post_url 2025-08-16-plumbing-the-depths %}) into a memory layer other tools could use, including Alexandria, my library of technical books. It survived everything that came after, and it's still running today.
+Mnemosyne has had a motto ever since. It also [grew beyond the journal]({% post_url 2025-08-16-plumbing-the-depths %}) into a memory layer other tools could use, including Alexandria, my library of technical books. It survived everything that came after. The agents don't write 846 entries a week anymore, but it's still in use and still useful.
 
 ## The Reckoning
 
@@ -82,14 +82,19 @@ So Claude and I had a chat. I waved my hands at their mountain of code and said 
 
 Claude probably muttered something under his breath.
 
-That was the turn. The project got set aside for a while, and when we [came back to it]({% post_url 2025-10-22-status-update %}) we started from the old scripts that had actually worked. I took the wheel, and Claude rode in the back seat. When the smoke cleared it was just under 7,000 lines that did everything the 60,000 were supposed to. The specialist agents got put on hold, because a plain general-purpose agent with a good plan beat a room full of overconfident specialists. Jesse's Superpowers skills took over the process. We hit the weekly limit anyway, because of course we did.
+That was the turn. The project got set aside for a while, and when we [came back to it]({% post_url 2025-10-22-status-update %}) we started from the old scripts that had actually worked. I took the wheel, and Claude rode in the back seat. When the smoke cleared it was just under 7,000 lines that did everything the 60,000 were supposed to.
+
+The specialist agents got put on hold too. I'd been comparing personas against no personas on some code analysis work, and a plain general-purpose agent with a good plan beat a room full of overconfident specialists. In place of the version-controlled agent files, the main session started writing a short, ad hoc role into each task prompt. Those were the "other people" from the last post.
+
+Jesse's Superpowers skills took over the process, and I found I could drive a whole session from an iPad over SSH and Zellij, which is how a D&D stat-block MCP got built. We hit the weekly limit anyway, because of course we did.
 
 ## Next Time, on Code Assisted
 
 That's where the blog left off. Here's what's coming:
 
-- A winter where I paused my subscription to read books without feeling like I was wasting a token budget, which in hindsight is a very strange sentence to write.
-- The descendants of that water world, and a lot more Rust.
+- A winter, from late December to early March, where I dropped to the $20 plan so I could read software architecture books without feeling like I was wasting a token budget, which in hindsight is a very strange sentence to write.
+- Coming back in March from a hotel room in San Diego, with the iPad trick doing a lot of the work.
+- The descendant of that water world, and a lot more Rust.
 - How the work changed from a director with a team of amnesiacs to something closer to an actual collaboration.
 
 These days the problem is the opposite of last year. There's always more to do than tokens to do it with, and by midweek I'm usually rationing.
