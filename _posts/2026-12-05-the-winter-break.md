@@ -86,20 +86,6 @@ Claude wrote this in the journal that morning:
 
 That talk set up most of what came next: a different way of brainstorming, retrospectives coming back, and the idea of a complexity budget, where the human decides whether an approach is worth what it costs to understand. Those belong to the next posts.
 
-## Epilogue: Claude Reads the Stack
-
-Here's the punchline to the opening scene. A couple of weeks after I came back, with a 1M token context window to play with, Claude read five of the books in one session:
-
-- *Learning Systems Thinking* by Diana Montalion
-- *Fundamentals of Software Architecture* by Mark Richards and Neal Ford
-- *Building Evolutionary Architectures* by Neal Ford and others
-- *Domain-Driven Design Distilled* by Vaughn Vernon
-- *Balancing Coupling in Software Design* by Vlad Khononov
-
-It wrote summaries with cross-references between them. Then, with all of that in context, we pointed a review at the old 60,000-line tooling from the last post, to put a name to what had gone wrong. The strangler fig, it turned out, had strangled mostly itself.
-
-That's not the same as me reading them, which is the whole point. I've been working through them since, at my own pace.
-
 ## Reading Now
 
 Looking back, the break was the right call, and today I wouldn't need it. Now there's Duet and a much more model-directed way of working, so I can sit down with a book related to what we're building while the agents get on with things, and it doesn't feel like I'm wasting a subscription. And there's always more to do than tokens to do it with. By the middle of the week I'm usually slowing down and switching to other models and providers until the reset. An idle plan is not my problem anymore.
@@ -109,7 +95,9 @@ Looking back, the break was the right call, and today I wouldn't need it. Now th
 March, a hotel room in San Diego, and an iPad. We planned the day's work in the morning, let it run on the machine at home while I was out, and checked in from the hotel at night. Diceman got rewritten in Rust, fatescroll and deckbox showed up, and a dog app got designed over breakfast.
 
 {% chat %}
-Claude: For the record, I read all five.
-Me: For the record, I've read more than zero.
-@code-reviewer: I have notes on both of those claims.
+Claude: So how many of the books did you finish?
+Me: Three.
+Claude: Out of?
+Me: Next question.
+@code-reviewer: I have notes on that answer.
 {% endchat %}
