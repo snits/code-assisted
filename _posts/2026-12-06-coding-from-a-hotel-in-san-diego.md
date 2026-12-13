@@ -17,7 +17,7 @@ Me: On a branch.
 @code-reviewer: I'll be here when he gets back.
 {% endchat %}
 
-[Last time]({% post\_url 2026-12-05-the-winter-break %}) I came back from two months of reading and had a long talk with Claude about what I actually wanted out of all this. A week later I left for a vacation in San Diego. That turned out to be a good test of the talk, because I wasn't going to be at a keyboard much.
+[Last time]({% post_url 2026-12-05-the-winter-break %}) I came back from two months of reading and had a long talk with Claude about what I actually wanted out of all this. A week later I left for a vacation in San Diego. That turned out to be a good test of the talk, because I wasn't going to be at a keyboard much.
 
 ## Talk First, Plan Later
 
