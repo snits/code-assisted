@@ -94,6 +94,9 @@ Then the rest of the pipeline moved onto the sphere, a stage at a time: climate,
 
 The engine came from a workbench. The idea comes from what Manuel Odendahl has been playing with: an interactive environment where you explore a problem together with a model. The plate workbench started out as a Claude artifact, and the engine was ported from there into orbweaver.
 
+![Plate Drift Workbench](/assets/img/posts/2026-12-13/plate-drift-workbench.png)
+_The plate drift workbench: a coarse plate simulation at 2 million years a step, here 250 million years in on seed 42._
+
 On November 24 the rectangle generator was retired, along with the old level-of-detail viewer and its chunk server. Hexwalker, World Forge and living-world all moved to the globe, so nobody has to keep two generators in step. Rivers now run along the hex sides as well as through the centres. November came to 1,933 commits, the most of any month in any repo this year.
 
 ## What the Year Taught Me
