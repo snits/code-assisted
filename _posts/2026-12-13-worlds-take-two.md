@@ -23,6 +23,9 @@ Claude: ...There's a desert on the equator.
 
 The goal, written down before any code, was hex maps of plausible worlds that you could actually run a tabletop game on. The Rust port started on November 24, 2025, and by the time I stopped on December 23 it had a generator pipeline, rainfall from a Hadley cell model, rivers with Strahler orders, biomes along the rivers, and a level-of-detail system that cut the world into chunks at several resolutions.
 
+![Hexmap Viewer, November 2025](/assets/img/posts/2026-12-13/hexmap-viewer-2025-11-03.jpeg)
+_The hexmap viewer on November 3, 2025, three weeks before the Rust port started, at about 90 km (56 miles) a hex._
+
 Then it sat. One commit in January and February, a fix to how river sources check rainfall.
 
 ## Three Ideas and a Deletion
