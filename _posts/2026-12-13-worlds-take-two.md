@@ -40,6 +40,9 @@ The plates went in on March 14: spec, plan and code, all in one day. The journal
 
 The next day the level-of-detail system went away. It had been part of the design since the Python days. In the Rust port it had four levels, each hex twice as wide as the one below it: six miles at the finest, then 12, 24, and 48 miles (about 77 km) for the whole world. Only the coarsest level ran the full climate. The finer ones filled in from it, so rainfall and biomes didn't agree from one level to the next. Every feature had to work at every level, and plates are global while the chunks weren't. So we went to a single scale, to take the scaling out of the list of things that could be causing problems. One resolution, one world. The commits from March 15 read like a demolition log: remove LOD from the data model, from the generators, from the command line, from the viewer.
 
+![River graph nodes, November 2025](/assets/img/posts/2026-12-13/river-nodes-2025-11.jpeg)
+_Late November 2025, in the Python version's viewer: the river graph's nodes drawn on the map to debug it. This level, LOD3, was about 22.6 km a hex._
+
 Then the map started to look like something you'd play on. On March 21 it learned landforms and terrain types, the sort a tabletop game uses: hills, mountains, swamp, moor, jungle. On March 23 the viewer drew sprites on the hexes, placeholders at first. The real tiles are mine, drawn in Adobe Fresco on the iPad and exported as PNGs.
 
 On March 26 came the file format, `.ohex`, a compact hex map in one file, and a viewer for it. That turned out to be the most important thing that month, because it meant other programs could read a world. Hexwalker, the hex-crawl app from the San Diego post, had started three weeks earlier, and `.ohex` is the cartridge it loads.
