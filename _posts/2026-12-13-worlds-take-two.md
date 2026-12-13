@@ -28,6 +28,9 @@ _The hexmap viewer on November 3, 2025, three weeks before the Rust port started
 
 Then it sat. One commit in January and February, a fix to how river sources check rainfall.
 
+![Rivers and lakes, February 2026](/assets/img/posts/2026-12-13/rivers-and-lakes-2026-02-22.jpeg)
+_The Rust version's viewer on February 22, 2026, at about 38.6 km a hex (LOD1). A river runs through desert that gets 23 mm of rain a year. That evening's one commit stopped rivers from starting in desert. The blue dots are lakes, drawn as points since December._
+
 ## Three Ideas and a Deletion
 
 Over the winter I'd had a few long chats about orbweaver on the web, about plate tectonics and rainfall on a hex map. In March we boiled them down into a short file of the three ideas worth building:
