@@ -97,7 +97,10 @@ In early October we tried another route, a "constructed" climate: a monsoon in s
 
 What came out of it was a rule that's now in the project instructions: Earth is a test oracle, not the target. Earth tells us whether the physics behaves. It doesn't tell us what a good fantasy world looks like.
 
-The rest of October was the map getting pretty. A cover layer for what grows on each hex. Coastlines again, done right this time, from closed loops of shore and smoothed with Chaikin's method, which can't overshoot into a hex the way the old splines did. Then lake shores, the shelf edge, sea ice, and contour lines. Version 0.3.0 was tagged on October 28.
+The rest of October was the map getting pretty. A cover layer for what grows on each hex. Contour lines along the hex edges, on October 12. On October 25, coastlines again, done right this time, from closed loops of shore and smoothed with Chaikin's method, which can't overshoot into a hex the way the old splines did. Then lake shores, the shelf edge and sea ice. Version 0.3.0 was tagged on October 28.
+
+![The smooth coastline in the .ohex viewer, October 2026](/assets/img/posts/2026-12-13/coastline-2026-10-25.jpeg)
+_October 25, 2026, half an hour after the Coast checkbox went into the `.ohex` viewer: the smoothed shore drawn over the hex water, with hachure contours on the land._
 
 ## The Globe
 
