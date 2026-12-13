@@ -18,7 +18,7 @@ Claude: All four of them relevant.
 
 [Last time]({% post_url 2026-12-13-worlds-take-two %}) was the worlds. This time it's the library. Alexandria has been in the background of this series from the start: in [the first post of this series]({% post_url 2026-12-05-previously-on-code-assisted %}) it was the library of technical books that Mnemosyne grew into a memory layer for, and in [the winter post]({% post_url 2026-12-05-the-winter-break %}) Adler started as an idea that would sit on top of it. This year it learned to read the books it holds, which turned out to be much harder than storing them.
 
-<!-- TODO(Jerry): the journal (Sept 13) has your origin story, as the agent wrote it down: a GPT chat recommended books, you noticed you already owned several and hadn't read them, and the goal became having models point you at useful material in your own collection, then using Adler's methods to help you read it. Confirm or reword in your own voice; it would make a good second paragraph. -->
+It goes back to a chat with Opus in Claude Code, probably in late July 2025, the day we wrote [paper-organize]({% post_url 2025-07-31-first-week-ai-assisted-development %}). I asked for some books related to the work we were doing, and I already owned about half of them. If the books were already on my shelf, a model ought to be able to point me at them. Alexandria started a couple of weeks later.
 
 ## Where We Left It
 
@@ -28,7 +28,6 @@ The manifests were the problem. PDFs often carry no usable title or author, so t
 
 ## The Manifest Was a Workaround
 
-<!-- TODO(Jerry): Worlds, Take Two's teaser says Alexandria got moving again in April. Commits resume March 17 (beads set up March 8). Either reword the teaser or keep "March" here. -->
 When it came back in March, the first real decision was in the journal on March 17: "Drop the manifest YAML as a requirement for book ingestion. It was a workaround for PDF metadata quality problems, not an architectural requirement." A book is a file and an ID. Everything else, the title, the authors, the tags, is enrichment, and a missing title shouldn't keep a book out of the library.
 
 The next day `alexandria scan` went in: point it at a directory and it ingests whatever is there, asking a local model for the title and authors when the PDF doesn't say. The rest of March was the unglamorous work of making that hold up on a real shelf. The journal's verdict on March 27 is one I agree with: "the moment we got `list_books` returning 302 books with proper titles was the real validation, not the test suite passing."
@@ -41,7 +40,7 @@ The other thing that came out of March was an embarrassing question. Alexandria 
 
 The journal entry from March 29 lists it as the first of three not-invented-here mistakes from our early work: "ChromaDB chosen without checking if pgvector (already in PostgreSQL) sufficed." The fix it proposes is a habit, not a library: stop "jumping to 'what should we build?' before asking 'do we need to build?'" The next day turned up a bug, too. The code said its scores were cosine similarity. ChromaDB was returning L2 distance, so the scores ran from 1 to -3 instead of 0 to 1.
 
-The migration itself, on April 5, took one session and 13 commits. The vector store went from about 815 lines to 293, and the test count went up. A book is now a few rows in a table I can query with SQL, and a collection is a column, not a separate store.
+The migration itself, on April 5, took one session and 13 commits, and ChromaDB went out of the picture entirely. The vector store went from about 815 lines to 293, and the test count went up. A book is now a few rows in a table I can query with SQL, and a collection is a column, not a separate store.
 
 ## The Eval That Couldn't Fail
 
@@ -51,8 +50,7 @@ The result was a wash. Hybrid scored 0.791, vector scored 0.795. One of the plan
 
 The answer was uncomfortable. The test set didn't contain the failure hybrid search was built to fix, short keyword queries losing to header chunks. We'd built a test that couldn't fail, so it couldn't tell us anything either. I called it inconclusive, and the journal kept the rule: any eval should include queries that reproduce the failure the feature was built to fix.
 
-So we wrote those queries, and the next fix, leaving the one-line book summary chunks out of the results, failed all six of them. The top results were a bibliography, index entries, front matter, and a list of four headings: "Iteration Generators Closures Decorators." The real gap was that keyword plus vector search can tell you a passage mentions something, but not whether it answers the question. The textbook fix for that is a reranker, a small model that reads each candidate against the query. Tobi Lütke's qmd had a pipeline for exactly this, so we ported its pattern onto Postgres in late April.
-<!-- TODO(Jerry): confirm "Tobi Lütke's qmd" (the spec only says "Tobi's qmd") and add a link if you want one. -->
+So we wrote those queries, and the next fix, leaving the one-line book summary chunks out of the results, failed all six of them. The top results were a bibliography, index entries, front matter, and a list of four headings: "Iteration Generators Closures Decorators." The real gap was that keyword plus vector search can tell you a passage mentions something, but not whether it answers the question. The textbook fix for that is a reranker, a small model that reads each candidate against the query. The agents found a pipeline for exactly this in qmd, a local search tool for markdown files, and in late April they ported its pattern onto Postgres.
 
 Honesty note: the journal points out that no verdict was ever written for the reranker. Plain vector search is still the default, and hybrid is a setting.
 
@@ -60,13 +58,13 @@ Honesty note: the journal points out that no verdict was ever written for the re
 
 In July Alexandria had its biggest month by far: 596 commits. Adler started it, and tables took over the second half.
 
-Adler is the reading companion from the winter, named after Mortimer Adler and *How to Read a Book*. His second level of reading is inspectional reading: before you read a book properly, you skim it to learn how it's built and where the important parts are. Adler does that pass for me. A local model reads the book chapter by chapter, summarizes each one, classifies it as foundational, transitional or pivotal, and notes which chapters build on which. Then a ranking pass over the whole book decides which chapters really are pivotal.
+Adler is the reading companion from the winter, named after Mortimer Adler and *How to Read a Book*. It started in a chat with a GPT model, in January or February, about reading in general. I asked whether any readers tried to put Adler's ideas into practice, and we talked about what one might look like, and whether it should be a sidecar to Alexandria or its own thing. It ended up living in Alexandria's repository, with a web reader of its own. His second level of reading is inspectional reading: before you read a book properly, you skim it to learn how it's built and where the important parts are. Adler does that pass for me. A local model reads the book chapter by chapter, summarizes each one, classifies it as foundational, transitional or pivotal, and notes which chapters build on which. Then a ranking pass over the whole book decides which chapters really are pivotal.
 
 One rule from the start, in the plan as a hard constraint: the inference for book content stays local. The library never leaves the machine. Everything Adler does runs on models I host myself.
 
 The first surprise was the input. The plan, written on July 5, notes that only 31 of 481 books had chapter rows at all. Much of the first week's synthesis work was teaching it what a chapter is, grouping a book's sections into the logical chapters a reader would recognize, and five revisions of the prompt.
 
-<!-- TODO(Jerry): your timeline note says the Adler UI may have been led by GPT Sol 5.6 or by Fable 5. Add which, if you remember. Also check the three quotes attributed to you in this post ("what exactly are we trying to prove", "why do we keep running tests without the pipeline wired?", "I can't tell if we're converging"): they come from the agents' journal entries, not your own notes. -->
+<!-- TODO(Jerry): check the three quotes attributed to you in this post ("what exactly are we trying to prove", "why do we keep running tests without the pipeline wired?", "I can't tell if we're converging"): they come from the agents' journal entries, not your own notes. -->
 Then Adler got a face. Between July 11 and 12 a web reader went in, built from mockups Claude Design drew: a catalog of the library, a live progress page while a book is being analyzed, and for each book an Orientation page, a Chapter map, and a Reading view with notes in the margin beside each passage. In September it gained a notebook, my own notes tied to the passages they're about, and in the same month it was made to work with touch, so I can read on the iPad.
 <!-- TODO(Jerry): images would help here. A screenshot of the Orientation page or the Chapter map for a book you've read, and the Reading view with the margin notes. -->
 
