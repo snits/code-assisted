@@ -52,6 +52,9 @@ On March 26 came the file format, `.ohex`, a compact hex map in one file, and a 
 
 The single scale is six-mile hexes, which had been the target from the beginning. The bigger hexes had their own problems, too: rivers routed on them were too coarse to mean anything, and came out bigger than the Amazon. We've talked about zooming out again by adding the six-mile hexes up into bigger ones, but we haven't tried it yet.
 
+![Rivers and lakes in the .ohex viewer, April 2026](/assets/img/posts/2026-12-13/rivers-and-lakes-2026-04-27.jpeg)
+_April 27, 2026: still debugging rivers and lakes, now in the `.ohex` viewer with the hand-drawn tiles, on a world 1,440 hexes around._
+
 ## The Busiest Month
 
 May was orbweaver's biggest month until November: 1,073 commits. The headline change was the biomes. On May 18 a Holdridge classifier went in to replace the Whittaker diagram, which had shortcomings we kept working around, and a week later Whittaker was gone. The rest of the month was a spec for cropping a window out of a map, image export, and a redesign of how water drains.
