@@ -104,6 +104,20 @@ Around April most of my work-focused agent sessions moved to the work laptop, so
 
 <!-- TODO(Jerry): Anything to add on jig or jira-tools, like when they came about or what changed for you once you had them? -->
 
+## Reading the Wreckage
+
+When a kernel crashes it can leave behind a vmcore, a dump of memory from the moment things went wrong. Working out what happened from one is slow detective work, lining up one clue against the next.
+
+Back in September 2025, in the persona days, there was a kernel-crash-analyst agent. We got its prompt down from 285 lines to 182 and moved the emergency triage steps to the top. In March I started looking at letting Claude drive the `crash` utility itself through a terminal, instead of me pasting output back and forth.
+
+In April the question was whether this should be one agent or several. Cognition's "Don't Build Multi-Agents" argues that every handoff loses context. For crash forensics I think that's the right trade: each kernel subsystem expert needs its attention pointed at different things in the same dump. The shape we landed on is an initial diagnosis, with me as the domain expert checking it, and reports that cite the evidence for each claim.
+
+In July we surveyed what already existed before designing anything. There were public MCP servers wrapping drgn and crash, but no frontend for drgn of any kind. The idea on record is a workbench, "like Pernosco's notebook fused with incident.io's investigation ledger, for vmcores," with drgn as the probe and Claude Code as the driver. The design review found a hard limit: putting an MCP server in the middle caps how much output comes back, so the plan is to drive drgn directly. One rule went in on day one, too. At home I only use vmcores I generated myself. Real ones stay on the work machine.
+
+The workbench itself hasn't been designed yet. It's waiting on a few decisions from me first.
+
+<!-- TODO(Jerry): Do you want to say where the vmcore triage stands at work now, and should the post name or link the public drgn MCP server and its author? -->
+
 ## Who Signs the Commit
 
 The last thing from the day job isn't a tool. It's a policy. AI commit attributions are no longer wanted in the kernel. The human is responsible for the submission, and the model is a tool. Other projects may still want them.
