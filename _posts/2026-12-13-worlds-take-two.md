@@ -35,15 +35,13 @@ Over the winter I'd had a few long chats about orbweaver on the web, about plate
 
 The plates went in on March 14: spec, plan and code, all in one day. The journal entry from the night before has the insight that made it cheap: the plates only matter at generation time, so they could replace the continental noise layer without anything downstream noticing.
 
-The next day the level-of-detail system went away. It had been part of the design since the Python days, and every feature had to work at every level. Plates are global and the chunks weren't, and the rainfall tuning was already waiting on every level using the same rainfall system. One resolution, one world. The commits from March 15 read like a demolition log: remove LOD from the data model, from the generators, from the command line, from the viewer.
+The next day the level-of-detail system went away. It had been part of the design since the Python days: six-mile hexes at the finest level, 30-mile hexes for a region, and 150-mile hexes above that. Every feature had to work at every level. Plates are global and the chunks weren't, and the rainfall tuning was already waiting on every level using the same rainfall system. So we went to a single scale, to take the scaling out of the list of things that could be causing problems. One resolution, one world. The commits from March 15 read like a demolition log: remove LOD from the data model, from the generators, from the command line, from the viewer.
 
-Then the map started to look like something you'd play on. On March 21 it learned landforms and terrain types, the sort a tabletop game uses: hills, mountains, swamp, moor, jungle. On March 23 the viewer drew sprites on the hexes, placeholder tiles for now.
-<!-- TODO(Jerry): The journal from March 23 says you planned to draw the hex tiles yourself on the iPad. Did you, and do you want to say what the tiles are now? -->
+Then the map started to look like something you'd play on. On March 21 it learned landforms and terrain types, the sort a tabletop game uses: hills, mountains, swamp, moor, jungle. On March 23 the viewer drew sprites on the hexes, placeholders at first. The real tiles are mine, drawn in Adobe Fresco on the iPad and exported as PNGs.
 
 On March 26 came the file format, `.ohex`, a compact hex map in one file, and a viewer for it. That turned out to be the most important thing that month, because it meant other programs could read a world. Hexwalker, the hex-crawl app from the San Diego post, had started three weeks earlier, and `.ohex` is the cartridge it loads.
 
-One more decision from around then: the world is always generated at six-mile hexes. We'd tried other sizes, and at 30-mile hexes the rivers came out bigger than the Amazon. Zooming out aggregates the six-mile hexes, and zooming in fills in from them.
-<!-- TODO(Jerry): When did the six-mile decision land? I have it from your notes, but not the date. -->
+The single scale is six-mile hexes, which had been the target from the beginning. The bigger scales had their own problems, too: at 30-mile hexes the rivers came out bigger than the Amazon. We've talked about zooming out again by adding the six-mile hexes up into bigger ones, but we haven't tried it yet.
 
 ## The Busiest Month
 
@@ -93,7 +91,8 @@ Claude: The numbers were the evidence. I filed them as a footnote.
 So the flat map is the sphere unfolded into a net, like the old Traveller world maps, and a region is a window of hexes walked out from a point. The journal took the lesson: when a number says the output misrepresents the thing, that's a design finding, not a footnote.
 
 Then the rest of the pipeline moved onto the sphere, a stage at a time: climate, water, rivers and lakes, biomes, landforms, rock types. On November 16 the viewer learned to draw the net as a globe you can spin. On November 17 a plate engine came in that steps the plates through time, with rifts and collisions and island chains. That's the opposite of the one-shot, no-physics plan from March, and it took eight months to need it.
-<!-- TODO(Jerry): The plate engine was ported from what the repo calls "the workbench". Do you want to say what the workbench was? -->
+
+The engine came from a workbench. The idea comes from what Manuel Odendahl has been playing with: an interactive environment where you explore a problem together with a model. The plate workbench started out as a Claude artifact, and the engine was ported from there into orbweaver.
 
 On November 24 the rectangle generator was retired, along with the old level-of-detail viewer and its chunk server. Hexwalker, World Forge and living-world all moved to the globe, so nobody has to keep two generators in step. Rivers now run along the hex sides as well as through the centres. November came to 1,933 commits, the most of any month in any repo this year.
 
