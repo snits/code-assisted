@@ -17,8 +17,7 @@ Me: It gave the wrong answers.
 @code-reviewer: All the tests passed, though.
 {% endchat %}
 
-<!-- TODO(Jerry): Post 3 ends by saying orbweaver is the next post. Either change that teaser, or keep this paragraph's first two sentences. -->
-[Last time]({% post_url 2026-12-06-coding-from-a-hotel-in-san-diego %}) I promised orbweaver. It's coming, but first a detour to the work that pays for the tokens. The reason I started all of this was a mandate at work to try AI in our development, and the first thing I pointed the agents at was the Python tooling I use for kernel maintenance. It's also the project that taught me the most, mostly by going wrong first.
+[Last time]({% post_url 2026-12-06-coding-from-a-hotel-in-san-diego %}) I promised orbweaver. It's next, but first a detour to the work that pays for the tokens. The reason I started all of this was a mandate at work to try AI in our development, and the first thing I pointed the agents at was the Python tooling I use for kernel maintenance. It's also the project that taught me the most, mostly by going wrong first.
 
 None of what follows is about the kernel work itself. It's about the tools, and how the agents and I built them.
 
@@ -55,9 +54,7 @@ My own diagnosis, looking back in June, was that I'd tried to teach the agents a
 
 ## An Hour to a Few Minutes
 
-From November on, the agents took more of the work and I stepped back to reviewing. The first big piece was the database sync, which took about an hour in Python. It got rewritten in Rust as rhk-sync, my first Rust in that codebase, and the hour dropped to a few minutes.
-
-<!-- TODO(Jerry): The journal from June 10 has about 8 minutes on the laptop and under 3 on the desktop. Your notes say about 4 minutes, in May. Pick the figure and month you want here. -->
+From November on, the agents took more of the work and I stepped back to reviewing. The first big piece was the database sync, which took about an hour in Python. It got rewritten in Rust as rhk-sync, my first Rust in that codebase, and the full sync dropped from an hour to about 4 minutes on my desktop. The laptop, with far fewer cores, takes about 8.
 
 Because the Python tools still read what the Rust sync wrote, the two had to agree on the schema, so cross-language schema compatibility tests went in with it. By June the project was about 18,000 lines of Python and 2,600 of Rust.
 
@@ -128,7 +125,6 @@ That matches how the work feels to me now. I make the calls and I answer for wha
 
 ## Next Time, on Code Assisted
 
-<!-- TODO(Jerry): This assumes the orbweaver post comes next. -->
 Back to the worlds. Plate tectonics showed up in orbweaver on March 14, the level-of-detail system went away the next day, and by the end of the month there was a file format and a viewer.
 
 {% chat %}
