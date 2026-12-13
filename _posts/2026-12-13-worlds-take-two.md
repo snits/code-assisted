@@ -73,6 +73,9 @@ In early October we tried another route, a "constructed" climate: a monsoon in s
 
 What came out of it was a rule that's now in the project instructions: Earth is a test oracle, not the target. Earth tells us whether the physics behaves. It doesn't tell us what a good fantasy world looks like.
 
+![Moisture Sweep Workbench](/assets/img/posts/2026-12-13/moisture-sweep-workbench.png)
+_The moisture sweep workbench: a toy of how rain reaches inland on an Earth-sized globe, here with made-up continents and the wind drawn as arrows._
+
 The rest of October was the map getting pretty. A cover layer for what grows on each hex. Coastlines again, done right this time, from closed loops of shore and smoothed with Chaikin's method, which can't overshoot into a hex the way the old splines did. Then lake shores, the shelf edge, sea ice, and contour lines. Version 0.3.0 was tagged on October 28.
 
 ## The Globe
