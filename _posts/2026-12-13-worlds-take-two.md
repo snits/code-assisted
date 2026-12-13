@@ -66,6 +66,9 @@ _May 17, 2026, in the middle of a month of work on how far rain reaches inland. 
 
 In June the plates got serious. The terrain moved to a landscape erosion model we called Foundation: the plates push the land up, and water and slopes wear it down. It became the default in early June. Island arcs came on June 14, then rock types.
 
+![Foundation erosion output in Hexwalker, June 2026](/assets/img/posts/2026-12-13/erosion-2026-06-19.jpeg)
+_June 19, 2026: a world from the Foundation erosion model, opened in Hexwalker. Kar'eld is a city placed by hand._
+
 June also had the first try at smooth coastlines, and it failed. Pushing a line along the hex edges made the land bleed into ocean hexes, and the attempt left gaps, kinks and odd little isthmuses. I reset main to before it and moved the work to a branch.
 
 The second design had a bug that no one would have found by thinking about it. On a map that wraps around, a band of land that goes all the way round has two shore lines and no inside. Fill it from those lines and the whole continent comes out as ocean. Claude found that by rendering real output and looking at the pixels, which became a habit: build a small test on real data and look, before an eight-task plan goes out.
