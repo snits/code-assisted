@@ -151,7 +151,7 @@ And the agents' version of the same lesson, from November: render a real artifac
 
 ## Next Time, on Code Assisted
 
-The library. Alexandria had stalled because every book needed its metadata written by hand, and in April it got moving again.
+The library. Alexandria had stalled because every book needed its metadata written by hand, and in March it got moving again.
 
 {% chat %}
 Claude: The globe is done.
