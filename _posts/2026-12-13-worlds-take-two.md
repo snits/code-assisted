@@ -53,11 +53,14 @@ On March 26 came the file format, `.ohex`, a compact hex map in one file, and a 
 The single scale is six-mile hexes, which had been the target from the beginning. The bigger hexes had their own problems, too: rivers routed on them were too coarse to mean anything, and came out bigger than the Amazon. We've talked about zooming out again by adding the six-mile hexes up into bigger ones, but we haven't tried it yet.
 
 ![Rivers and lakes in the .ohex viewer, April 2026](/assets/img/posts/2026-12-13/rivers-and-lakes-2026-04-27.jpeg)
-_April 27, 2026: still debugging rivers and lakes, now in the `.ohex` viewer with the hand-drawn tiles, on a world 1,440 hexes around._
+_April 27, 2026: still debugging rivers and lakes, now in the `.ohex` viewer with the hand-drawn tiles, on a test world smaller than Earth at about 10 km a hex. An Earth-sized world at that scale took a few minutes to generate._
 
 ## The Busiest Month
 
 May was orbweaver's biggest month until November: 1,073 commits. The headline change was the biomes. On May 18 a Holdridge classifier went in to replace the Whittaker diagram, which had shortcomings we kept working around, and a week later Whittaker was gone. The rest of the month was a spec for cropping a window out of a map, image export, and a redesign of how water drains.
+
+![A test world in May 2026](/assets/img/posts/2026-12-13/moisture-test-world-2026-05-17.jpeg)
+_May 17, 2026, in the middle of a month of work on how far rain reaches inland. The test world is smaller than Earth, at about 10 km a hex._
 
 ## A Coastline I Threw Away
 
@@ -85,9 +88,6 @@ In early October we tried another route, a "constructed" climate: a monsoon in s
 
 What came out of it was a rule that's now in the project instructions: Earth is a test oracle, not the target. Earth tells us whether the physics behaves. It doesn't tell us what a good fantasy world looks like.
 
-![Moisture Sweep Workbench](/assets/img/posts/2026-12-13/moisture-sweep-workbench.png)
-_The moisture sweep workbench: a toy of how rain reaches inland on an Earth-sized globe, here with made-up continents and the wind drawn as arrows._
-
 The rest of October was the map getting pretty. A cover layer for what grows on each hex. Coastlines again, done right this time, from closed loops of shore and smoothed with Chaikin's method, which can't overshoot into a hex the way the old splines did. Then lake shores, the shelf edge, sea ice, and contour lines. Version 0.3.0 was tagged on October 28.
 
 ## The Globe
@@ -111,6 +111,9 @@ The engine came from a workbench. The idea comes from what Manuel Odendahl has b
 
 ![Plate Drift Workbench](/assets/img/posts/2026-12-13/plate-drift-workbench.png)
 _The plate drift workbench: a coarse plate simulation at 2 million years a step, here 250 million years in on seed 42._
+
+![Moisture Sweep Workbench](/assets/img/posts/2026-12-13/moisture-sweep-workbench.png)
+_The moisture sweep workbench: a toy of how rain reaches inland on an Earth-sized globe, here with made-up continents and the wind drawn as arrows. Its six wind directions match the moisture solve that came to the globe on November 13._
 
 On November 24 the rectangle generator was retired, along with the viewer left over from the level-of-detail days and its chunk server. Hexwalker, World Forge and living-world all moved to the globe, so nobody has to keep two generators in step. Rivers now run along the hex sides as well as through the centres. November came to 1,933 commits, the most of any month in any repo this year.
 
