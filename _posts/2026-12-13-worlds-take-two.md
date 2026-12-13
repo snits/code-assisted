@@ -139,7 +139,7 @@ _The moisture sweep workbench: a toy of how rain reaches inland on an Earth-size
 On November 24 the rectangle generator was retired, along with the viewer left over from the level-of-detail days and its chunk server. Hexwalker, World Forge and living-world all moved to the globe, so nobody has to keep two generators in step. Rivers now run along the hex sides as well as through the centres. November came to 1,933 commits, the most of any month in any repo this year.
 
 ![The globe view in December 2026](/assets/img/posts/2026-12-13/globe-2026-12.jpeg)
-_The globe view as it stands in December 2026: a pointy-top world with Tanaka contours, the ocean drawn in depth bands and the rivers running along the hex sides. The region tool in the toolbar holds the view to a window of hexes and saves it as a picture._
+_The globe view as it stands in December 2026: a pointy-top world with Tanaka contours, the ocean drawn in depth bands and the rivers drawn through the hex centres as smoothed, meandering lines. The Rivers menu can draw them along the hex sides instead, and the region tool in the toolbar holds the view to a window of hexes and saves it as a picture._
 
 ## What the Year Taught Me
 
