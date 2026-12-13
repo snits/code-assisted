@@ -97,7 +97,7 @@ In early October we tried another route, a "constructed" climate: a monsoon in s
 
 What came out of it was a rule that's now in the project instructions: Earth is a test oracle, not the target. Earth tells us whether the physics behaves. It doesn't tell us what a good fantasy world looks like.
 
-The rest of October was the map getting pretty. A cover layer for what grows on each hex. Contour lines along the hex edges, on October 12. On October 25, coastlines again, done right this time, from closed loops of shore and smoothed with Chaikin's method, which can't overshoot into a hex the way the old splines did. Then lake shores, the shelf edge and sea ice. On October 27 the contours came off the hex edges too, drawn smooth in either style: fine hachure, or Tanaka's, lit on one side and shaded on the other. Version 0.3.0 was tagged on October 28.
+The rest of October was the map getting pretty. A cover layer for what grows on each hex. Contour lines along the hex edges, on October 12. On October 25, coastlines again, done right this time, from closed loops of shore and smoothed with Chaikin's method, which can't overshoot into a hex the way the old splines did. Then lake shores, the shelf edge and sea ice. With the shore solved, the same Chaikin smoothing went to the rivers on October 26 and to the contours on October 27, in either style: fine hachure, or Tanaka's, lit on one side and shaded on the other. Version 0.3.0 was tagged on October 28.
 
 ![The smooth coastline in the .ohex viewer, October 2026](/assets/img/posts/2026-12-13/coastline-2026-10-25.jpeg)
 _October 25, 2026, half an hour after the Coast checkbox went into the `.ohex` viewer: the smoothed shore drawn over the hex water, with hachure contours on the land._
@@ -124,6 +124,9 @@ Claude: The numbers were the evidence. I filed them as a footnote.
 So the flat map is the sphere unfolded into a net, like the old Traveller world maps, and a region is a window of hexes walked out from a point. The journal took the lesson: when a number says the output misrepresents the thing, that's a design finding, not a footnote.
 
 Then the rest of the pipeline moved onto the sphere, a stage at a time: climate, water, rivers and lakes, biomes, landforms, rock types. On November 16 the viewer learned to draw the net as a globe you can spin. On November 17 a plate engine came in that steps the plates through time, with rifts and collisions and island chains. That's the opposite of the one-shot, no-physics plan from March, and it took eight months to need it.
+
+![A whole-planet net in the viewer's globe view, November 17, 2026](/assets/img/posts/2026-12-13/icosahedral-globe-2026-11-17.jpeg)
+_November 17, 2026: a whole planet on the icosahedral grid, opened in the viewer's globe view a day after it arrived. The work on that grid started on November 10._
 
 The engine came from a workbench. The idea comes from what Manuel Odendahl has been playing with: an interactive environment where you explore a problem together with a model. The plate workbench started out as a Claude artifact, and the engine was ported from there into orbweaver.
 
