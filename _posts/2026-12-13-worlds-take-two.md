@@ -79,6 +79,9 @@ The other thing from June was a ruling about what orbweaver is for. It provides 
 
 On July 3 orbweaver got a face. World Forge is a desktop app for shopping for seeds: every knob in a console, a preview, generate, look, try again. Claude Design drew it. Version 0.1.0 was tagged on July 10. On October 13 we built it for the iPad as well.
 
+![The .ohex viewer's ink glyph theme, July 2026](/assets/img/posts/2026-12-13/ink-glyphs-2026-07-04.jpeg)
+_July 4, 2026: trying glyphs in place of sprites. The ink theme went into the `.ohex` viewer the day before; its glyphs are the line-art layers of my Fresco tiles, tinted by the viewer._
+
 In September the hex grid library came out of orbweaver into its own crate, hexweave, so the other projects could use it. Orbweaver 0.2.0 was tagged on September 6, and the next day it read hexweave from its own repository.
 
 ## The Climate Fight
