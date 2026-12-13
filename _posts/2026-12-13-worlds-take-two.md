@@ -35,13 +35,13 @@ Over the winter I'd had a few long chats about orbweaver on the web, about plate
 
 The plates went in on March 14: spec, plan and code, all in one day. The journal entry from the night before has the insight that made it cheap: the plates only matter at generation time, so they could replace the continental noise layer without anything downstream noticing.
 
-The next day the level-of-detail system went away. It had been part of the design since the Python days: six-mile hexes at the finest level, 30-mile hexes for a region, and 150-mile hexes above that. Every feature had to work at every level. Plates are global and the chunks weren't, and the rainfall tuning was already waiting on every level using the same rainfall system. So we went to a single scale, to take the scaling out of the list of things that could be causing problems. One resolution, one world. The commits from March 15 read like a demolition log: remove LOD from the data model, from the generators, from the command line, from the viewer.
+The next day the level-of-detail system went away. It had been part of the design since the Python days. In the Rust port it had four levels, each hex twice as wide as the one below it: six miles at the finest, then 12, 24, and 48 miles (about 77 km) for the whole world. Only the coarsest level ran the full climate. The finer ones filled in from it, so rainfall and biomes didn't agree from one level to the next. Every feature had to work at every level, and plates are global while the chunks weren't. So we went to a single scale, to take the scaling out of the list of things that could be causing problems. One resolution, one world. The commits from March 15 read like a demolition log: remove LOD from the data model, from the generators, from the command line, from the viewer.
 
 Then the map started to look like something you'd play on. On March 21 it learned landforms and terrain types, the sort a tabletop game uses: hills, mountains, swamp, moor, jungle. On March 23 the viewer drew sprites on the hexes, placeholders at first. The real tiles are mine, drawn in Adobe Fresco on the iPad and exported as PNGs.
 
 On March 26 came the file format, `.ohex`, a compact hex map in one file, and a viewer for it. That turned out to be the most important thing that month, because it meant other programs could read a world. Hexwalker, the hex-crawl app from the San Diego post, had started three weeks earlier, and `.ohex` is the cartridge it loads.
 
-The single scale is six-mile hexes, which had been the target from the beginning. The bigger scales had their own problems, too: at 30-mile hexes the rivers came out bigger than the Amazon. We've talked about zooming out again by adding the six-mile hexes up into bigger ones, but we haven't tried it yet.
+The single scale is six-mile hexes, which had been the target from the beginning. The bigger hexes had their own problems, too: rivers routed on them were too coarse to mean anything, and came out bigger than the Amazon. We've talked about zooming out again by adding the six-mile hexes up into bigger ones, but we haven't tried it yet.
 
 ## The Busiest Month
 
@@ -100,7 +100,7 @@ The engine came from a workbench. The idea comes from what Manuel Odendahl has b
 ![Plate Drift Workbench](/assets/img/posts/2026-12-13/plate-drift-workbench.png)
 _The plate drift workbench: a coarse plate simulation at 2 million years a step, here 250 million years in on seed 42._
 
-On November 24 the rectangle generator was retired, along with the old level-of-detail viewer and its chunk server. Hexwalker, World Forge and living-world all moved to the globe, so nobody has to keep two generators in step. Rivers now run along the hex sides as well as through the centres. November came to 1,933 commits, the most of any month in any repo this year.
+On November 24 the rectangle generator was retired, along with the viewer left over from the level-of-detail days and its chunk server. Hexwalker, World Forge and living-world all moved to the globe, so nobody has to keep two generators in step. Rivers now run along the hex sides as well as through the centres. November came to 1,933 commits, the most of any month in any repo this year.
 
 ## What the Year Taught Me
 
